@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <style>
+        #caja1 {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            border: 1px solid black;
+        }
+
+        .resaltar {
+            -webkit-box-shadow: 1px 2px 15px 9px #DADB3D; 
+            box-shadow: 1px 2px 15px 9px #DADB3D;
+        }
+
+        .colorAzul {
+            color:blue !important;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <section>
+        <p class="texto">Texto 1</p>
+        <p class="texto" id="unico">Texto 2</p>
+        <p class="texto">Texto 3</p>
+        <p class="texto">Texto 4</p>
+        <p class="texto">Texto 5</p>
+    </section>
+
+    <section>
+        <div>
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre">
+        </div>
+
+        <div>
+            <button disabled id="btn-presionar">Presionar</button>
+        </div>
+    
+    </section>
+
+
+    <section style="margin-top:30px;">
+        <div id="caja1"></div>
+    </section>
+
+
+    <script>
+
+        let unico = document.querySelector("#unico");
+        //let unico = document.getElementById("unico");
+
+        unico.style.color = "red";
+        unico.style.fontSize = "20px";
+
+
+        let textos = document.querySelectorAll(".texto");
+
+        for (const elemento of textos) {
+            elemento.style.backgroundColor = "yellow";
+        }
+
+
+        //  MANIPILACIÓN DE ATRIBUTOS
+
+        let inputNombre = document.querySelector("#nombre");
+
+        let boton = document.getElementById("btn-presionar");
+
+
+        inputNombre.addEventListener("keyup", (event) => {
+        
+            let nombre = inputNombre.value;
+            if(nombre.length > 0){
+                boton.removeAttribute("disabled");
+            }else {
+                boton.setAttribute("disabled", true);
+            }
+        });
+
+        boton.addEventListener("click", () => {
+            alert(`Nombre ${inputNombre.value} registrado con éxito.`);
+            inputNombre.value = "";
+        });
+
+
+
+        let caja1 = document.getElementById("caja1");
+
+        caja1.addEventListener("mouseover", (event)=> {
+            caja1.classList.add("resaltar");
+        });
+
+        caja1.addEventListener("mouseout", (event)=> {
+            caja1.classList.remove("resaltar");
+        });
+
+        unico.classList.add("colorAzul");
+
+
+
+
+
+
+    </script>
+</body>
+</html>
